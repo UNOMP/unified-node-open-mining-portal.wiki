@@ -1,0 +1,1 @@
+Donate to support further developments! 19svwpxWAhD4zsfeEnnxExZgnQ46A3mrt3
