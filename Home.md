@@ -1,4 +1,4 @@
-Install jq
+Install jq<br>
     sudo apt-get install jq
 
 All of these scripts were based off of the scripts posted here https://bitcointalk.org/index.php?topic=701200.0 you
