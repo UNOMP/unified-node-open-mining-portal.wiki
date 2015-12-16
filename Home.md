@@ -1,5 +1,5 @@
 Install jq<br>
-    sudo apt-get install jq
+    `sudo apt-get install jq`
 
 All of these scripts were based off of the scripts posted here https://bitcointalk.org/index.php?topic=701200.0 you
 can follow the guide there if it is easier. All of the scripts here have been edited and are working correctly.
@@ -20,7 +20,7 @@ Example of crontab -e could be:
     */5 * * * *                     ~/unomp/multipool/profit.sh >~/unomp/multipool/alerts/cronprofit.log 2>&1
 
 
-Next go to your config.json in the base folder and change the validateWorkerUsername to false:
+Next go to your `config.json` in the base folder and change the validateWorkerUsername to false:
 
     "defaultPoolConfigs": {
         "blockRefreshInterval": 1000,
@@ -30,33 +30,33 @@ Next go to your config.json in the base folder and change the validateWorkerUser
         "validateWorkerUsername": false,
         /* */
 
-For any and all coins you're adding you will have to go to the multipool/bin folder and run
-one of the *redis.sh <coinname> scripts to add them to redis. This goes for coins that are
+For any and all coins you're adding you will have to go to the `multipool/bin` folder and run
+one of the `*redis.sh <coinname>` scripts to add them to Redis. This goes for coins that are
 only on the pool to be mined! Example:
     
-    sh sharedis.sh neoscoin
+    `sh sharedis.sh neoscoin`
     
 This will add each of the coins on the pool into the database for the exchange rates, profit script,
 and check worker balances. These should match the .json file coin names.
 
-./profit.sh will calculate the workers estimated earning based off of the balances they have mined in each coin
+`./profit.sh` will calculate the workers estimated earning based off of the balances they have mined in each coin
 and set an entry in the database for each.
-./payment.sh will clear the workers balance and pay all of the workers from the coindaemon of your choice.
+`./payment.sh` will clear the workers balance and pay all of the workers from the coin daemon of your choice.
 
-REDIS COMMANDER will start on port 8081 and let you get a full view of your redis database. 
+REDIS COMMANDER will start on port 8081 and let you get a full view of your Redis database. 
 Make sure to close off that port when installing
 To install and run
-    npm install -g redis-commander
-    redis-commander
+    `npm install -g redis-commander`
+    `redis-commander`
 
 
 Webdis is a web interface for curling redis values from.
 To download and install
-    git clone https://github.com/nicolasff/webdis.git
-    cd webdis
-    sudo make clean all
+    `git clone https://github.com/nicolasff/webdis.git`
+    `cd webdis`
+    `sudo make clean all`
 after installed copy webdis.json over to your webdis folder you just cloned
 and start with 
-    ./webdis &
+    `./webdis &`
 you will now be able to curl results from your public IP address if you open port 7379 without leaving your 
 database accessible.
