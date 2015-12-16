@@ -47,15 +47,18 @@ and set an entry in the database for each.
 REDIS COMMANDER will start on port 8081 and let you get a full view of your Redis database. 
 Make sure to close off that port when installing
 To install and run
-    `npm install -g redis-commander`
-    `redis-commander`
+
+    npm install -g redis-commander
+    redis-commander -p 8081
 
 
 Webdis is a web interface for curling redis values from.
 To download and install
-    `git clone https://github.com/nicolasff/webdis.git`
-    `cd webdis`
-    `sudo make clean all`
+
+    git clone https://github.com/nicolasff/webdis.git
+    cd webdis
+    sudo make clean all
+
 after installed copy webdis.json over to your webdis folder you just cloned
 and start with 
     `./webdis &`
