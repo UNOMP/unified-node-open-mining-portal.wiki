@@ -1,15 +1,15 @@
 Install jq<br>
     `sudo apt-get install jq`
 
-All of these scripts were based off of the scripts posted here https://bitcointalk.org/index.php?topic=701200.0 you
+All of these scripts were based off of the scripts posted [here](https://bitcointalk.org/index.php?topic=701200.0). You
 can follow the guide there if it is easier. All of the scripts here have been edited and are working correctly.
 
 In pool_configs and set a very high payment like so.
-    "paymentProcessing": {
-        "enabled": true,
-       "paymentInterval": 75,
-        "minimumPayment": 99999999999,
-        "daemon": {
+    `"paymentProcessing": {`
+        `"enabled": true,`
+       `"paymentInterval": 75,`
+       ` "minimumPayment": 99999999999,`
+       ` "daemon": {`
 
 so that the shift is paid out by the scripts that are going to be run from this folder. Either on a cron or by hand.
 Example of crontab -e could be:
@@ -20,15 +20,15 @@ Example of crontab -e could be:
     */5 * * * *                     ~/unomp/multipool/profit.sh >~/unomp/multipool/alerts/cronprofit.log 2>&1
 
 
-Next go to your `config.json` in the base folder and change the validateWorkerUsername to false:
+Next go to your `config.json` in the base folder and change the `validateWorkerUsername` to `false`:
 
-    "defaultPoolConfigs": {
-        "blockRefreshInterval": 1000,
-        "jobRebroadcastTimeout": 55,
-        "connectionTimeout": 600,
-        "emitInvalidBlockHashes": false,
-        "validateWorkerUsername": false,
-        /* */
+    `"defaultPoolConfigs": {`
+        `"blockRefreshInterval": 1000,`
+        `"jobRebroadcastTimeout": 55,`
+        `"connectionTimeout": 600,`
+        `"emitInvalidBlockHashes": false,`
+        `"validateWorkerUsername": false,`
+        
 
 For any and all coins you're adding you will have to go to the `multipool/bin` folder and run
 one of the `*redis.sh <coinname>` scripts to add them to Redis. This goes for coins that are
